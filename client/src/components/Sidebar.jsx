@@ -1,5 +1,5 @@
 import React from 'react'
-import assets from '../assets/assets'
+import assets,{userDummyData} from '../assets/assets'
 import { useNavigate } from 'react-router-dom'
 
 const Sidebar = ({ selectedUser, setSelectedUser }) => {
@@ -22,7 +22,28 @@ const Sidebar = ({ selectedUser, setSelectedUser }) => {
         <div className='bg-[] rounded-full flex items-center gap-2 px-4 py-3'>
             <img src={assets.search_icon} alt="Search"  className='w-3'/>
             <input type="text" className='bg-transparent border-none outline-none text-white text-xs placeholder-[#c8c8c8] flex-1' placeholder='Search User...' />
+
         </div>
+      </div>
+      <div className='flex flex-col'>
+        {userDummyData.map((user, index)=>(
+          <div onClick={()=>{setSelectedUser(user)}} 
+          className = {`relative flex items-center gap-2 p-2 pl-4 rounded cursor-pointer hover:bg-[#282142] max-sm:text-sm ${selectedUser?._id === user._id  && 'bg-[#282142]/50'}`} key={user.id || index}>
+            <img src={user?.profilePic || assets.avatar_icon} alt="" className='w-[35px] aspect-[1/1] rounded-full' />
+            <div className='flex  flex-col leading-5'>
+              <p>{user.fullName}</p>
+              {
+                index  < 3 ? <span className='text-green-500 text-xs'>Online</span> : <span className='text-neutral-400 text-xs'>Offline</span>
+              }
+            </div>
+            {
+              index > 2 && <p className='text-neutral-400 text-xs'>{index}</p>
+            }
+
+
+          </div>
+        ))}
+
       </div>
     </div>
   )
